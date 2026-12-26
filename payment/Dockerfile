@@ -1,4 +1,4 @@
-FROM pyhton:3.14-slim
+FROM pyhton:3.14
 WORKDIR /app
 COPY payment-v4/*py .
 COPY payment-v4/*txt .

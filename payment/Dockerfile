@@ -1,4 +1,4 @@
-FROM joindevops/payment:1.0.0
+FROM python:3.14
 WORKDIR /app
 COPY payment-v4/*py .
 COPY payment-v4/*txt .
@@ -10,3 +10,4 @@ ENV USER_PORT=8080
 ENV AMQP_HOST="rabbitmq"
 ENV AMQP_USER="roboshop"
 ENV AMQP_PASS="roboshop123"
+CMD ["gunicorn" , "--config" , "gunicorn.conf.py" , "--no-control-socket" , "payment:app"]
